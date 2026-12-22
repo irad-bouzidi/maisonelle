@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Maisonelle">
+  <rect width="48" height="48" fill="#fbf8f4"/>
+  <g fill="none" stroke="#3a2e2b">
+    <circle cx="24" cy="24" r="22" stroke-width="1.2"/>
+    <path d="M13.2 32.4V16.2l10.8 13.2 10.8-13.2v16.2" stroke-width="1.7" stroke-linejoin="round"/>
+  </g>
+</svg>
