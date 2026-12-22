@@ -1,7 +1,10 @@
 import type { BusinessType } from "@/types/product";
 
-/** Lightweight product entry shipped to the client (search, wishlist, cart sync). */
-export interface CatalogIndexProduct {
+/**
+ * Lightweight, serializable product summary: what product cards render and what
+ * the client catalog index ships (search, wishlist, cart sync).
+ */
+export interface ProductSummary {
   id: string;
   slug: string;
   businessType: BusinessType;
@@ -18,7 +21,12 @@ export interface CatalogIndexProduct {
   inStock: boolean;
   requiresCustomization: boolean;
   personalizable: boolean;
+  featured: boolean;
+  createdAt: string;
 }
+
+/** Alias used by client sync code. */
+export type CatalogIndexProduct = ProductSummary;
 
 export interface CatalogIndexCategory {
   slug: string;
@@ -32,7 +40,7 @@ export interface CatalogIndexBrand {
 }
 
 export interface CatalogIndex {
-  products: CatalogIndexProduct[];
+  products: ProductSummary[];
   categories: CatalogIndexCategory[];
   brands: CatalogIndexBrand[];
 }

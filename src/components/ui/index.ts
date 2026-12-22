@@ -9,3 +9,4 @@ export { Price } from "./Price";
 export { SectionHeading } from "./SectionHeading";
 export { Select } from "./Select";
 export { Textarea } from "./Textarea";
+export { QuantityStepper } from "./QuantityStepper";
