@@ -85,6 +85,7 @@ export default async function BeautyHomePage() {
         eyebrow="The full collection"
         title="All beauty products"
         products={all}
+        path="/beauty"
       />
     </>
   );

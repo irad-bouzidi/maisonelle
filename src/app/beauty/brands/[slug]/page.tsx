@@ -35,6 +35,8 @@ export default async function BeautyBrandPage({ params }: PageProps<"/beauty/bra
     <ProductListingPage
       title={brand.name}
       products={products}
+      path={brandPath(slug)}
+      description={brand.description}
       breadcrumbs={[
         { label: siteConfig.storefronts.BEAUTY.name, href: "/beauty" },
         { label: brand.name, href: brandPath(slug) },

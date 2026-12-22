@@ -5,7 +5,9 @@ import { StoryTeaser } from "@/components/home/StoryTeaser";
 import { Testimonials } from "@/components/home/Testimonials";
 import { TrustStrip } from "@/components/home/TrustStrip";
 import { TwoWorlds } from "@/components/home/TwoWorlds";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { buildMetadata } from "@/lib/seo";
+import { organizationJsonLd, websiteJsonLd } from "@/lib/structuredData";
 
 export const metadata = buildMetadata({
   title: "Maisonelle | Beauty, Gifts & Special Moments",
@@ -26,6 +28,7 @@ export default function HomePage() {
       <HowOrderingWorks />
       <Testimonials />
       <TrustStrip />
+      <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
     </>
   );
 }

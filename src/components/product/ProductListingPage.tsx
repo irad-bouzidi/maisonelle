@@ -1,5 +1,7 @@
 import { Suspense, type ReactNode } from "react";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Container } from "@/components/ui/Container";
+import { collectionJsonLd } from "@/lib/structuredData";
 import type { ProductSummary } from "@/types/catalog";
 import { Breadcrumbs, type BreadcrumbItem } from "./Breadcrumbs";
 import { ProductCard } from "./ProductCard";
@@ -23,6 +25,7 @@ export function ProductListingPage({
   headingLevel = "h1",
   emptyState,
   id,
+  path,
 }: {
   title: string;
   description?: string;
@@ -35,6 +38,8 @@ export function ProductListingPage({
   headingLevel?: "h1" | "h2";
   emptyState?: ReactNode;
   id?: string;
+  /** Page path: when set, emits CollectionPage + ItemList JSON-LD. */
+  path?: string;
 }) {
   const Heading = headingLevel;
   const items: SortableNode[] = sortItems(
@@ -85,6 +90,7 @@ export function ProductListingPage({
           </Suspense>
         )}
       </Container>
+      {path && <JsonLd data={collectionJsonLd({ name: title, description, path, products })} />}
     </section>
   );
 }
