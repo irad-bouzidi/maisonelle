@@ -9,7 +9,8 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "check:domain": "node scripts/check-hardcoded-domain.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",
