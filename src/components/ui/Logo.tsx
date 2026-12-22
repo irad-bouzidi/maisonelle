@@ -1,0 +1,45 @@
+import Link from "next/link";
+import { cn } from "@/lib/cn";
+
+/** Monogram mark: a fine "M" inside a circle. Shared by every section. */
+export function LogoMark({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 40 40"
+      aria-hidden="true"
+      className={cn("size-8 shrink-0", className)}
+      fill="none"
+      stroke="currentColor"
+    >
+      <circle cx="20" cy="20" r="18.5" strokeWidth="1" />
+      <path d="M11 27V13.5l9 11 9-11V27" strokeWidth="1.4" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+/** The main MAISONELLE logo (mark + wordmark). One logo for the whole site. */
+export function Logo({
+  className,
+  href = "/",
+  label,
+}: {
+  className?: string;
+  href?: string | null;
+  label?: string;
+}) {
+  const content = (
+    <span className={cn("text-text inline-flex items-center gap-2.5", className)}>
+      <LogoMark />
+      <span className="flex flex-col leading-none">
+        <span className="font-display text-[1.35rem] tracking-[0.28em] uppercase">Maisonelle</span>
+        {label && <span className="text-eyebrow text-text-muted mt-1 text-[0.6rem]">{label}</span>}
+      </span>
+    </span>
+  );
+  if (href === null) return content;
+  return (
+    <Link href={href} aria-label="Maisonelle — home" className="rounded-sm">
+      {content}
+    </Link>
+  );
+}

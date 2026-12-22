@@ -1,1 +1,128 @@
 @import "tailwindcss";
+
+/*
+ * MAISONELLE design tokens.
+ * :root holds the neutral parent-brand theme. Storefront wrappers override
+ * colour/personality tokens through [data-theme]. Utilities reference the
+ * variables, so every component re-skins automatically per storefront.
+ */
+@theme {
+  /* Colours (parent brand: warm neutral) */
+  --color-bg: #fbf8f4;
+  --color-surface: #f3ede6;
+  --color-text: #2b2321;
+  --color-text-muted: #6b5e58;
+  --color-border: #e4dad0;
+  --color-primary: #3a2e2b;
+  --color-primary-contrast: #ffffff;
+  --color-accent: #b08d6e;
+  --color-accent-soft: #ede3d8;
+  --color-danger: #a03030;
+  --color-success: #2f6b45;
+
+  /* Typography (shared everywhere) */
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-body: var(--font-jost), "Jost", system-ui, sans-serif;
+  --font-script: var(--font-script-accent), "Dancing Script", cursive;
+  --font-sans: var(--font-body);
+
+  /* Radius & shadow */
+  --radius-card: 0.5rem;
+  --radius-control: 0.375rem;
+  --shadow-card: 0 1px 2px rgb(43 35 33 / 0.06), 0 8px 24px -12px rgb(43 35 33 / 0.18);
+  --shadow-header: 0 1px 0 rgb(43 35 33 / 0.06), 0 6px 20px -16px rgb(43 35 33 / 0.3);
+
+  /* Spacing scale (sections) */
+  --spacing-section: 5rem;
+  --spacing-section-sm: 3rem;
+}
+
+/* Maisonelle Beauty — elegant, clean, premium skincare: ivory, beige, dusty rose */
+[data-theme="beauty"] {
+  --color-bg: #faf7f2; /* ivory */
+  --color-surface: #f1e9df; /* beige */
+  --color-primary: #8f5659; /* dusty rose (AA on ivory & beige) */
+  --color-primary-contrast: #ffffff;
+  --color-accent: #d9c3b0;
+  --color-accent-soft: #efe2dc;
+  --radius-card: 0.25rem;
+  --radius-control: 0.125rem;
+}
+
+/* Maisonelle Moments — romantic, warm, handmade: soft rose, ivory, muted gold */
+[data-theme="moments"] {
+  --color-bg: #fbf6f3; /* ivory */
+  --color-surface: #f6e4e4; /* soft rose */
+  --color-primary: #984c53; /* rose (AA on ivory & soft rose) */
+  --color-primary-contrast: #ffffff;
+  --color-accent: #73592a; /* muted gold, text-safe */
+  --color-accent-soft: #efe0c4; /* light gold */
+  --radius-card: 1rem;
+  --radius-control: 9999px;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  [data-theme] {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Type scale */
+@utility text-display {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw + 1rem, 4.5rem);
+  line-height: 1.05;
+  font-weight: 500;
+}
+@utility text-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3vw + 1rem, 3rem);
+  line-height: 1.1;
+  font-weight: 500;
+}
+@utility text-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.625rem, 2vw + 1rem, 2.25rem);
+  line-height: 1.15;
+  font-weight: 500;
+}
+@utility text-h3 {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  line-height: 1.25;
+  font-weight: 500;
+}
+@utility text-eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+@utility text-body-lg {
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
