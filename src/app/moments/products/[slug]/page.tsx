@@ -1,8 +1,22 @@
-export default function Page() {
-  return (
-    <section className="mx-auto max-w-5xl px-6 py-24">
-      <h1 className="text-3xl font-semibold">Moments product</h1>
-      <p className="mt-4 text-neutral-600">Placeholder — coming soon.</p>
-    </section>
-  );
+import type { Metadata } from "next";
+import { ProductDetailPage } from "@/components/product/ProductDetailPage";
+import { productMetadata } from "@/lib/productMetadata";
+import { getAllProducts } from "@/repositories/productRepository";
+
+export const dynamicParams = false;
+
+export async function generateStaticParams() {
+  return (await getAllProducts({ businessType: "MOMENTS" })).map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/moments/products/[slug]">): Promise<Metadata> {
+  return productMetadata("MOMENTS", (await params).slug);
+}
+
+export default async function MomentsProductPage({
+  params,
+}: PageProps<"/moments/products/[slug]">) {
+  return <ProductDetailPage businessType="MOMENTS" slug={(await params).slug} />;
 }
