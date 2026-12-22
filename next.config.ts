@@ -18,6 +18,8 @@ export default function config(phase: string): NextConfig {
     // Classic static generation: catalog routes are prerendered with
     // generateStaticParams + dynamicParams = false so unknown slugs get a real 404.
     cacheComponents: false,
+    // Canonical URLs never end with a slash (see absoluteUrl in src/lib/urls.ts).
+    trailingSlash: false,
     env: {
       NEXT_PUBLIC_SITE_URL: siteUrl,
       NEXT_PUBLIC_DEPLOY_CONTEXT: getDeployContext(process.env),

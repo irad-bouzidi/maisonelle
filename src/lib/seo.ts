@@ -12,6 +12,17 @@ export interface BuildMetadataInput {
   type?: "website" | "article";
 }
 
+/** The generated Open Graph card for the section a path belongs to. */
+function defaultOgImage(path: string) {
+  const section = ["/beauty", "/moments"].find((p) => path === p || path.startsWith(`${p}/`));
+  return {
+    url: `${section ?? ""}/opengraph-image`,
+    width: 1200,
+    height: 630,
+    alt: siteConfig.name,
+  };
+}
+
 /** Page metadata with canonical URL, Open Graph and Twitter tags. */
 export function buildMetadata({
   title,
@@ -22,7 +33,12 @@ export function buildMetadata({
   type = "website",
 }: BuildMetadataInput): Metadata {
   const url = absoluteUrl(path);
-  const ogImages = images?.map((image) => ({ ...image, url: absoluteUrl(image.url) }));
+  // A page-level openGraph object replaces inherited file-based images, so
+  // fall back to the section's generated card explicitly.
+  const ogImages = (images ?? [defaultOgImage(path)]).map((image) => ({
+    ...image,
+    url: absoluteUrl(image.url),
+  }));
   return {
     title: { absolute: title },
     description,
@@ -34,13 +50,13 @@ export function buildMetadata({
       siteName: siteConfig.name,
       locale: siteConfig.locale.replace("-", "_"),
       type,
-      ...(ogImages ? { images: ogImages } : {}),
+      images: ogImages,
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      ...(ogImages ? { images: ogImages.map((i) => i.url) } : {}),
+      images: ogImages.map((i) => i.url),
     },
     ...(noindex ? { robots: { index: false, follow: true } } : {}),
   };

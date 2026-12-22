@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Container } from "@/components/ui/Container";
+import { productJsonLd } from "@/lib/structuredData";
 import { siteConfig } from "@/config/site";
 import { categoryPath, productPath, storefrontPath } from "@/lib/urls";
 import { getBrand, getCategory, getProductBySlug } from "@/repositories/productRepository";
@@ -55,6 +57,7 @@ export async function ProductDetailPage({
           <ProductDetails product={product} />
         </div>
       </Container>
+      <JsonLd data={productJsonLd(product, brand)} />
       <Container>
         <RelatedProducts product={product} />
       </Container>

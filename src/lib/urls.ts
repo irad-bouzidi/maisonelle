@@ -8,7 +8,8 @@ import type { BusinessType } from "@/types/product";
 /** Absolute URL on the configured site domain. `path` must start with "/". */
 export function absoluteUrl(path: string = "/"): string {
   const normalized = path.startsWith("/") ? path : `/${path}`;
-  return normalized === "/" ? `${siteConfig.url}/` : `${siteConfig.url}${normalized}`;
+  // No trailing slashes anywhere (trailingSlash: false), including the homepage.
+  return normalized === "/" ? siteConfig.url : `${siteConfig.url}${normalized.replace(/\/+$/, "")}`;
 }
 
 export function storefrontPath(businessType: BusinessType): string {

@@ -106,6 +106,7 @@ export default async function MomentsHomePage() {
         eyebrow="All creations"
         title="Personalized gifts & handmade creations"
         products={await toProductSummaries(all)}
+        path="/moments"
       />
     </>
   );

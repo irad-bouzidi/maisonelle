@@ -58,6 +58,7 @@ export default async function MomentsCategoryPage({
       title={occasionTitle(category.name)}
       description={category.description}
       products={products}
+      path={categoryPath("MOMENTS", slug)}
       emptyState="New creations for this occasion are on their way. Contact us for a custom piece."
       breadcrumbs={[
         { label: siteConfig.storefronts.MOMENTS.name, href: "/moments" },

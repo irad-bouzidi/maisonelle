@@ -31,7 +31,7 @@ export default function ContactPage() {
     contact.instagram && {
       icon: InstagramIcon,
       label: "Instagram",
-      value: "@maisonelle",
+      value: `@${contact.instagram.replace(/\/+$/, "").split("/").pop()}`,
       href: contact.instagram,
     },
     contact.address && { icon: MapPin, label: "Address", value: contact.address },
