@@ -6,7 +6,7 @@ One brand, one website, one domain, one shared cart, two storefronts:
 - `/beauty` — Maisonelle Beauty (cosmetics & skincare)
 - `/moments` — Maisonelle Moments (personalized gifts & handmade creations)
 
-Spec: [`maisonelle.md`](maisonelle.md) · Task plan: [`tasks/`](tasks/00-README.md)
+Spec: [`maisonelle.md`](maisonelle.md) · Task plan: [`tasks/`](tasks/00-README.md) · Deployment: [`DEPLOYMENT.md`](DEPLOYMENT.md)
 
 ## Stack
 

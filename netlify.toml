@@ -1,0 +1,16 @@
+# One Netlify site serves the whole app: /, /beauty and /moments.
+# Netlify's Next.js runtime (OpenNext adapter) is detected automatically;
+# it is pinned here so builds are reproducible.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+# Set NEXT_PUBLIC_SITE_URL, NEXT_PUBLIC_WHATSAPP_NUMBER, NEXT_PUBLIC_CURRENCY and
+# NEXT_PUBLIC_LOCALE in Site configuration → Environment variables (per deploy
+# context). Do not put the real domain in this file. See DEPLOYMENT.md.
