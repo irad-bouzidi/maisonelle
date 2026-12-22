@@ -1,5 +1,6 @@
 "use client";
 
+import { SearchOverlay } from "@/components/search/SearchOverlay";
 import { StoreSync } from "./StoreSync";
 import { Toaster } from "./Toaster";
 
@@ -8,6 +9,7 @@ export function Providers() {
   return (
     <>
       <StoreSync />
+      <SearchOverlay />
       <Toaster />
     </>
   );

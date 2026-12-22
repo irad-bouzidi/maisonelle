@@ -41,6 +41,12 @@ export function MobileMenu() {
         aria-label="Menu"
         className="m-0 h-dvh max-h-none w-[min(22rem,88vw)] max-w-none bg-bg p-0 text-text shadow-xl backdrop:bg-text/30 backdrop:backdrop-blur-[2px] open:flex open:flex-col"
         onClose={() => triggerRef.current?.focus()}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") {
+            event.preventDefault();
+            close();
+          }
+        }}
         onClick={(event) => {
           // Clicking the backdrop (the dialog element itself) closes the drawer.
           if (event.target === dialogRef.current) close();
