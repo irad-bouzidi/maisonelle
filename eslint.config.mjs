@@ -24,7 +24,7 @@ const eslintConfig = defineConfig([
   ...nextTs,
   {
     files: ["src/**/*.{ts,tsx}"],
-    ignores: ["src/config/**"],
+    ignores: ["src/config/**", "src/**/*.test.ts"],
     rules: {
       "no-restricted-syntax": [
         "error",
