@@ -110,7 +110,7 @@ export function ProductPurchasePanel({ product }: { product: Product }) {
 
           {customization.length > 0 && (
             <div
-              className="mt-6 rounded-control border border-dashed border-border bg-bg p-4"
+              className="mt-6 rounded-box border border-dashed border-border bg-bg p-4"
               aria-live="polite"
             >
               <p className="mb-2 text-eyebrow text-[0.65rem] text-text-muted">

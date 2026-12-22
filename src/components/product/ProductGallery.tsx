@@ -107,7 +107,7 @@ export function ProductGallery({ images, name }: { images: ProductImage[]; name:
                   aria-label={`Show image ${i + 1}: ${image.alt}`}
                   aria-current={active === i}
                   className={cn(
-                    "block overflow-hidden rounded-[min(var(--radius-card),0.5rem)] border-2 transition-colors",
+                    "block overflow-hidden rounded-box border-2 transition-colors",
                     active === i ? "border-primary" : "border-transparent hover:border-border",
                   )}
                 >

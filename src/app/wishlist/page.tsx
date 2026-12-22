@@ -1,8 +1,19 @@
-export default function Page() {
+import { Container } from "@/components/ui/Container";
+import { WishlistView } from "@/components/wishlist/WishlistView";
+import { buildMetadata } from "@/lib/seo";
+
+export const metadata = buildMetadata({
+  title: "Wishlist | Maisonelle",
+  description: "The beauty products and personalized gifts you saved at Maisonelle.",
+  path: "/wishlist",
+  noindex: true,
+});
+
+export default function WishlistPage() {
   return (
-    <section className="mx-auto max-w-5xl px-6 py-24">
-      <h1 className="text-3xl font-semibold">Wishlist</h1>
-      <p className="mt-4 text-neutral-600">Placeholder — coming soon.</p>
-    </section>
+    <Container className="py-10 sm:py-14">
+      <h1 className="mb-8 text-h1">Your wishlist</h1>
+      <WishlistView />
+    </Container>
   );
 }
