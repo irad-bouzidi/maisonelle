@@ -29,7 +29,7 @@ export function MobileMenu() {
       <button
         ref={triggerRef}
         type="button"
-        className="hover:bg-surface inline-flex size-10 items-center justify-center rounded-full lg:hidden"
+        className="inline-flex size-10 items-center justify-center rounded-full hover:bg-surface lg:hidden"
         aria-label="Open menu"
         aria-haspopup="dialog"
         onClick={() => dialogRef.current?.showModal()}
@@ -39,20 +39,20 @@ export function MobileMenu() {
       <dialog
         ref={dialogRef}
         aria-label="Menu"
-        className="bg-bg text-text backdrop:bg-text/30 m-0 h-dvh max-h-none w-[min(22rem,88vw)] max-w-none p-0 shadow-xl backdrop:backdrop-blur-[2px] open:flex open:flex-col"
+        className="m-0 h-dvh max-h-none w-[min(22rem,88vw)] max-w-none bg-bg p-0 text-text shadow-xl backdrop:bg-text/30 backdrop:backdrop-blur-[2px] open:flex open:flex-col"
         onClose={() => triggerRef.current?.focus()}
         onClick={(event) => {
           // Clicking the backdrop (the dialog element itself) closes the drawer.
           if (event.target === dialogRef.current) close();
         }}
       >
-        <div className="border-border flex items-center justify-between border-b px-5 py-4">
+        <div className="flex items-center justify-between border-b border-border px-5 py-4">
           <Logo />
           <button
             type="button"
             onClick={close}
             aria-label="Close menu"
-            className="hover:bg-surface inline-flex size-10 items-center justify-center rounded-full"
+            className="inline-flex size-10 items-center justify-center rounded-full hover:bg-surface"
           >
             <X className="size-5" strokeWidth={1.5} aria-hidden="true" />
           </button>
@@ -68,7 +68,7 @@ export function MobileMenu() {
                     onClick={close}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "rounded-control font-display hover:bg-surface block px-3 py-3 text-2xl transition-colors",
+                      "block rounded-control px-3 py-3 font-display text-2xl transition-colors hover:bg-surface",
                       active ? "text-primary" : "text-text",
                     )}
                   >
@@ -78,11 +78,11 @@ export function MobileMenu() {
               );
             })}
           </ul>
-          <div className="border-border mt-6 border-t pt-6">
+          <div className="mt-6 border-t border-border pt-6">
             <Link
               href={headerActions.wishlist.href}
               onClick={close}
-              className="rounded-control hover:bg-surface flex items-center gap-3 px-3 py-3 text-sm tracking-wider uppercase"
+              className="flex items-center gap-3 rounded-control px-3 py-3 text-sm tracking-wider uppercase hover:bg-surface"
             >
               <Heart className="size-5" strokeWidth={1.5} aria-hidden="true" />
               {headerActions.wishlist.label}

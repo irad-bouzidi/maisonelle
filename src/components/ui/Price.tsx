@@ -16,12 +16,12 @@ export function Price({
   const text = { sm: "text-sm", md: "text-base", lg: "text-2xl" }[size];
   return (
     <span className={cn("inline-flex items-baseline gap-2", className)}>
-      <span className={cn("text-text font-medium", text)}>
+      <span className={cn("font-medium text-text", text)}>
         {onSale && <span className="sr-only">Sale price: </span>}
         {formatPrice(amount)}
       </span>
       {onSale && (
-        <s className="text-text-muted text-sm">
+        <s className="text-sm text-text-muted">
           <span className="sr-only">Original price: </span>
           {formatPrice(compareAt)}
         </s>

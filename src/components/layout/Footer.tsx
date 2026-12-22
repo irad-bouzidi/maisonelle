@@ -12,22 +12,22 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-border bg-surface text-text mt-auto border-t">
+    <footer className="mt-auto border-t border-border bg-surface text-text">
       <Container size="wide" className="py-14 sm:py-16">
         <div className="grid gap-12 lg:grid-cols-[1.3fr_2fr]">
           <div className="max-w-sm">
             <Logo />
-            <p className="text-text-muted mt-5 text-sm leading-relaxed">
+            <p className="mt-5 text-sm leading-relaxed text-text-muted">
               One house, two worlds: curated beauty and handmade, personalized gifts for life&apos;s
               special moments.
             </p>
-            <ul className="text-text-muted mt-6 space-y-2.5 text-sm">
+            <ul className="mt-6 space-y-2.5 text-sm text-text-muted">
               <li>
                 <a
                   href={buildWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-text inline-flex items-center gap-2"
+                  className="inline-flex items-center gap-2 hover:text-text"
                 >
                   <WhatsAppIcon className="size-4" aria-hidden="true" /> Order & chat on WhatsApp
                 </a>
@@ -36,7 +36,7 @@ export function Footer() {
                 <li>
                   <a
                     href={`tel:${contact.phone.replace(/\s+/g, "")}`}
-                    className="hover:text-text inline-flex items-center gap-2"
+                    className="inline-flex items-center gap-2 hover:text-text"
                   >
                     <Phone className="size-4" aria-hidden="true" /> {contact.phone}
                   </a>
@@ -46,7 +46,7 @@ export function Footer() {
                 <li>
                   <a
                     href={`mailto:${contact.email}`}
-                    className="hover:text-text inline-flex items-center gap-2"
+                    className="inline-flex items-center gap-2 hover:text-text"
                   >
                     <Mail className="size-4" aria-hidden="true" /> {contact.email}
                   </a>
@@ -80,7 +80,7 @@ export function Footer() {
                             href={contact.instagram}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-text-muted hover:text-text inline-flex items-center gap-1.5"
+                            className="inline-flex items-center gap-1.5 text-text-muted hover:text-text"
                           >
                             <InstagramIcon className="size-4" aria-hidden="true" /> Instagram
                           </a>
@@ -91,7 +91,7 @@ export function Footer() {
                           href={buildWhatsAppUrl()}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-text-muted hover:text-text inline-flex items-center gap-1.5"
+                          className="inline-flex items-center gap-1.5 text-text-muted hover:text-text"
                         >
                           <WhatsAppIcon className="size-4" aria-hidden="true" /> WhatsApp
                         </a>
@@ -104,7 +104,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="border-border text-text-muted mt-14 flex flex-col gap-2 border-t pt-6 text-xs sm:flex-row sm:justify-between">
+        <div className="mt-14 flex flex-col gap-2 border-t border-border pt-6 text-xs text-text-muted sm:flex-row sm:justify-between">
           <p>
             © {year} {siteConfig.name}. All rights reserved.
           </p>

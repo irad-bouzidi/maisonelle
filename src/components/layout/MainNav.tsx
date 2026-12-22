@@ -18,7 +18,7 @@ export function MainNav() {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "hover:text-text relative py-2 text-sm tracking-[0.14em] uppercase transition-colors",
+                  "relative py-2 text-sm tracking-[0.14em] uppercase transition-colors hover:text-text",
                   "after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform",
                   active
                     ? "text-text after:scale-x-100"
