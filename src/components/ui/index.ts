@@ -1,4 +1,5 @@
 export { Badge } from "./Badge";
+export { InstagramIcon, WhatsAppIcon } from "./BrandIcons";
 export { Button, ButtonLink, buttonClasses } from "./Button";
 export { Container } from "./Container";
 export { Input } from "./Input";

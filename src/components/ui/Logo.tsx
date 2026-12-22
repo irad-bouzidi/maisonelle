@@ -7,7 +7,7 @@ export function LogoMark({ className }: { className?: string }) {
     <svg
       viewBox="0 0 40 40"
       aria-hidden="true"
-      className={cn("size-8 shrink-0", className)}
+      className={cn("size-7 shrink-0 sm:size-8", className)}
       fill="none"
       stroke="currentColor"
     >
@@ -31,7 +31,9 @@ export function Logo({
     <span className={cn("text-text inline-flex items-center gap-2.5", className)}>
       <LogoMark />
       <span className="flex flex-col leading-none">
-        <span className="font-display text-[1.35rem] tracking-[0.28em] uppercase">Maisonelle</span>
+        <span className="font-display text-[1.1rem] tracking-[0.2em] uppercase sm:text-[1.35rem] sm:tracking-[0.28em]">
+          Maisonelle
+        </span>
         {label && <span className="text-eyebrow text-text-muted mt-1 text-[0.6rem]">{label}</span>}
       </span>
     </span>
