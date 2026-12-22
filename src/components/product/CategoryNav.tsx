@@ -40,7 +40,7 @@ export function CategoryNav({
 
   return (
     <nav aria-label={label} className={className}>
-      <ul className="-mx-5 flex [scrollbar-width:none] gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden">
+      <ul className="flex [scrollbar-width:none] gap-2 overflow-x-auto pb-1 [&::-webkit-scrollbar]:hidden">
         {items.map((item) => {
           const active =
             item.href === base

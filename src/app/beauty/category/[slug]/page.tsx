@@ -1,8 +1,60 @@
-export default function Page() {
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { ProductListingPage } from "@/components/product/ProductListingPage";
+import { siteConfig } from "@/config/site";
+import { toProductSummaries } from "@/lib/productSummary";
+import { buildMetadata } from "@/lib/seo";
+import { categoryPath } from "@/lib/urls";
+import {
+  getCategories,
+  getCategory,
+  getProductsByCategory,
+} from "@/repositories/productRepository";
+
+export const dynamicParams = false;
+
+export async function generateStaticParams() {
+  return (await getCategories("BEAUTY")).map((c) => ({ slug: c.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/beauty/category/[slug]">): Promise<Metadata> {
+  const category = await getCategory("BEAUTY", (await params).slug);
+  if (!category) return {};
+  return buildMetadata({
+    title: `${category.name} | Maisonelle Beauty`,
+    description: category.description,
+    path: categoryPath("BEAUTY", category.slug),
+    images: category.image
+      ? [
+          {
+            url: category.image.src,
+            width: category.image.width,
+            height: category.image.height,
+            alt: category.image.alt,
+          },
+        ]
+      : undefined,
+  });
+}
+
+export default async function BeautyCategoryPage({ params }: PageProps<"/beauty/category/[slug]">) {
+  const { slug } = await params;
+  const category = await getCategory("BEAUTY", slug);
+  if (!category) notFound();
+  const products = await toProductSummaries(await getProductsByCategory("BEAUTY", slug));
+
   return (
-    <section className="mx-auto max-w-5xl px-6 py-24">
-      <h1 className="text-3xl font-semibold">Beauty category</h1>
-      <p className="mt-4 text-neutral-600">Placeholder — coming soon.</p>
-    </section>
+    <ProductListingPage
+      eyebrow={siteConfig.storefronts.BEAUTY.name}
+      title={category.name}
+      description={category.description}
+      products={products}
+      breadcrumbs={[
+        { label: siteConfig.storefronts.BEAUTY.name, href: "/beauty" },
+        { label: category.name, href: categoryPath("BEAUTY", slug) },
+      ]}
+    />
   );
 }
