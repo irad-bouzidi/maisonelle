@@ -20,7 +20,7 @@ export function StickyHeaderShell({ children }: { children: ReactNode }) {
         "sticky top-0 z-40 border-b transition-[background-color,box-shadow,border-color] duration-300",
         scrolled
           ? "border-border/70 bg-bg/90 shadow-header backdrop-blur-md"
-          : "bg-bg border-transparent",
+          : "border-transparent bg-bg",
       )}
     >
       {children}

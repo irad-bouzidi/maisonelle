@@ -8,10 +8,10 @@ export function Label({
   ...props
 }: ComponentProps<"label"> & { required?: boolean }) {
   return (
-    <label className={cn("text-text mb-1.5 block text-sm font-medium", className)} {...props}>
+    <label className={cn("mb-1.5 block text-sm font-medium text-text", className)} {...props}>
       {children}
       {required && (
-        <span className="text-primary ml-0.5" aria-hidden="true">
+        <span className="ml-0.5 text-primary" aria-hidden="true">
           *
         </span>
       )}

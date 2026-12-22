@@ -28,13 +28,13 @@ export function Logo({
   label?: string;
 }) {
   const content = (
-    <span className={cn("text-text inline-flex items-center gap-2.5", className)}>
+    <span className={cn("inline-flex items-center gap-2.5 text-text", className)}>
       <LogoMark />
       <span className="flex flex-col leading-none">
         <span className="font-display text-[1.1rem] tracking-[0.2em] uppercase sm:text-[1.35rem] sm:tracking-[0.28em]">
           Maisonelle
         </span>
-        {label && <span className="text-eyebrow text-text-muted mt-1 text-[0.6rem]">{label}</span>}
+        {label && <span className="mt-1 text-eyebrow text-[0.6rem] text-text-muted">{label}</span>}
       </span>
     </span>
   );

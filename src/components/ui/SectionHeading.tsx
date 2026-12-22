@@ -29,9 +29,9 @@ export function SectionHeading({
       )}
     >
       <div className={cn("max-w-2xl", align === "center" && "mx-auto")}>
-        {eyebrow && <p className="text-eyebrow text-primary mb-3">{eyebrow}</p>}
+        {eyebrow && <p className="mb-3 text-eyebrow text-primary">{eyebrow}</p>}
         <Heading className={Heading === "h1" ? "text-h1" : "text-h2"}>{title}</Heading>
-        {description && <p className="text-text-muted mt-3">{description}</p>}
+        {description && <p className="mt-3 text-text-muted">{description}</p>}
       </div>
       {action && <div className="shrink-0">{action}</div>}
     </div>
