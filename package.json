@@ -10,7 +10,10 @@
     "typecheck": "next typegen && tsc --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check:domain": "node scripts/check-hardcoded-domain.mjs"
+    "check:domain": "node scripts/check-hardcoded-domain.mjs",
+    "images:placeholders": "tsx scripts/generate-placeholder-images.ts",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "dependencies": {
     "clsx": "^2.1.1",
@@ -18,13 +21,14 @@
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "server-only": "^0.0.1",
     "tailwind-merge": "^3.7.3",
     "zod": "^4.6.7",
     "zustand": "^5.1.1"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
+    "@types/node": "^24.19.5",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",
@@ -32,7 +36,9 @@
     "prettier": "^3.10.3",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "tsx": "^4.23.16",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": ">=20.9.0 <25"
