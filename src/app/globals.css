@@ -16,7 +16,7 @@
   --color-border: #e4dad0;
   --color-primary: #3a2e2b;
   --color-primary-contrast: #ffffff;
-  --color-accent: #b08d6e;
+  --color-accent: #866548; /* text-safe (AA on bg & surface) */
   --color-accent-soft: #ede3d8;
   --color-danger: #a03030;
   --color-success: #2f6b45;

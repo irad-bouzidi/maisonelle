@@ -58,7 +58,7 @@ export function ProductGallery({ images, name }: { images: ProductImage[]; name:
           ))}
         </div>
         {images.length > 1 && (
-          <div className="mt-3 flex justify-center gap-2">
+          <div className="mt-2 flex justify-center gap-1">
             {images.map((image, i) => (
               <button
                 key={image.src}
@@ -66,11 +66,16 @@ export function ProductGallery({ images, name }: { images: ProductImage[]; name:
                 onClick={() => goTo(i)}
                 aria-label={`Show image ${i + 1} of ${images.length}`}
                 aria-current={slide === i}
-                className={cn(
-                  "h-1.5 rounded-full transition-all",
-                  slide === i ? "w-6 bg-primary" : "w-1.5 bg-border",
-                )}
-              />
+                className="flex h-6 min-w-6 items-center justify-center"
+              >
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "h-1.5 rounded-full transition-all",
+                    slide === i ? "w-6 bg-primary" : "w-1.5 bg-border",
+                  )}
+                />
+              </button>
             ))}
           </div>
         )}

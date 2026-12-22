@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "@/lib/zod";
 
 const PHONE = /^\+?[\d\s().-]{8,20}$/;
 
